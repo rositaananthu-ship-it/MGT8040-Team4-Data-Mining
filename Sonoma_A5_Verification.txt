@@ -1,0 +1,33 @@
+SONOMA A5 - SOURCE-GROUNDED SYNTHETIC GENERATION AUDIT
+Seed = 42; generated rows = 750; calibration draws = 600
+Best calibration trial = 313; score = 0.919864
+Original real source: 26,015 Sonoma completed recorded shelter stays
+All generated rows flagged SYNTHETIC_SIMULATED_NOT_OBSERVED
+Model: full original centered 44-main-effect + 2-interaction A3 OLS
+DGP: species-stratified bootstrap of observed joint predictors; age jitter
+     with SD=0.13 years; prediction from A3 + species-conditional
+     bootstrapped training residual; rounded, clipped at zero.
+Calibration: 600 prespecified residual draws scored for agreement with
+     known source means, SDs, correlations, and two interaction betas.
+     Selected synthetic sample is parameter-matched BY CONSTRUCTION.
+IMPORTANT: This does not generate independent new evidence of the interaction.
+IMPORTANT: Clipping and sample size may alter recovered interaction estimates.
+
+Quantity                        REAL          SYNTHETIC
+Mean duration, days               23.4200         23.5493
+SD duration, days                 41.5689         43.3715
+Mean age, years                    3.3258          3.2602
+SD age, years                      3.9312          3.7781
+Corr(age, duration)              -0.07936        -0.07831
+Corr(year, duration)              0.06870         0.09062
+
+A3 age x CAT: source 0.452987; synthetic refit 0.500937
+A3 age x OTHER: source 4.678754; synthetic refit 3.673479
+Unclipped negative durations 119 of 750
+
+Species counts: real vs synthetic
+  DOG  : 16154 / 26015 (62.09%) -> 466 / 750 (62.13%)
+  CAT  :  9068 / 26015 (34.86%) -> 261 / 750 (34.80%)
+  OTHER:   793 / 26015 ( 3.05%) ->  23 / 750 ( 3.07%)
+Original duration max=1239 days; synthetic max=889 days.
+Not a privacy guarantee: synthetic rows derive from source profiles.
