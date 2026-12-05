@@ -1,0 +1,4 @@
+Cluster_ID,rows,mean_stay,mean_pred,mean_res,median_res,mean_age,prior_stays,year,share_%,direction,persona
+0,430,7.0581,26.0739,-19.0157,-17.5384,3.1676,0.293,2019.1698,57.3333,overpredicted,Quick-Exit Stays
+1,274,32.9088,19.3167,13.5921,8.5824,3.3389,0.1241,2018.3212,36.5333,underpredicted,On-Track Stays
+2,46,128.8261,32.0317,96.7944,59.1308,1.9299,0.0652,2019.913,6.1333,underpredicted,Extended-Stay Review

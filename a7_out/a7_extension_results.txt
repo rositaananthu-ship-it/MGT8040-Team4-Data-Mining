@@ -1,0 +1,7 @@
+A7 EXPLORATORY EXTENSION vs PRE-REGISTERED SET (test set, seed 42; then 100 split seeds)
+Pre-registered  LR: TP/FN/FP/TN 7/2/69/72  P 0.092 R 0.778 F1 0.165  AUC 0.667  lift 2.22x | 100 splits: AUC 0.563 [0.440, 0.709], lift 1.11x
+Pre-registered  RF: TP/FN/FP/TN 3/6/24/117  P 0.111 R 0.333 F1 0.167  AUC 0.660  lift 1.11x | 100 splits: AUC 0.677 [0.533, 0.769], lift 2.22x
+Extension       LR: TP/FN/FP/TN 4/5/54/87  P 0.069 R 0.444 F1 0.119  AUC 0.640  lift 2.22x | 100 splits: AUC 0.576 [0.434, 0.715], lift 2.22x
+Extension       RF: TP/FN/FP/TN 3/6/28/113  P 0.097 R 0.333 F1 0.150  AUC 0.691  lift 1.11x | 100 splits: AUC 0.697 [0.541, 0.780], lift 2.22x
+Extension RF importance: age_at_intake_years 0.270, intake_year 0.164, cos_month 0.141, sin_month 0.111, intake_subtype_OVER THE COUNTER 0.097, intake_subtype_FIELD 0.053, prior_stays 0.028, intake_jurisdiction_SANTA ROSA 0.022
+Extended-Stay share by intake subtype (n >= 15): OVER THE COUNTER 9.6% (n=301.0), COMM CAT 8.3% (n=24.0), VET_HOSP 5.6% (n=18.0), PHONE 4.2% (n=24.0), FLD_STRAY 3.4% (n=29.0), FIELD 3.1% (n=254.0), FLD_ARREST 2.8% (n=36.0)

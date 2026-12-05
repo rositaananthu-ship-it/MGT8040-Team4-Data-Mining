@@ -1,0 +1,80 @@
+A6 RESULTS: Sonoma_A5_750_SYNTHETIC_v2 (750 rows)
+Baseline (no interaction): R^2 = 0.1024; residual mean 4.32e-12, SD 38.47 days
+  DOG: 10 residuals capped at the 1st/99th percentile (clustering input only)
+  CAT: 6 residuals capped at the 1st/99th percentile (clustering input only)
+
+K sweep (within species):
+ K |  DOG WCSS  DOG sil DOG min% |  CAT WCSS  CAT sil CAT min% | wtd sil
+ 2 |   189.485   0.8361     3.0% |    88.182   0.6504    20.7% |  0.7695
+ 3 |    91.152   0.5290     2.8% |    44.632   0.5466    12.3% |  0.5353
+ 4 |    49.467   0.5491     2.6% |    26.144   0.5730     9.6% |  0.5577
+ 5 |    34.211   0.5238     2.1% |    15.915   0.5803     2.3% |  0.5441
+ 6 |    23.657   0.5408     1.3% |    10.382   0.5797     2.3% |  0.5547
+ 7 |    17.277   0.5227     1.1% |     7.939   0.5633     2.3% |  0.5373
+ 8 |    12.507   0.5418     1.1% |     6.198   0.5680     1.1% |  0.5512
+
+Elbow K = 4; K passing the 5% pooled size rule = [2, 3]; silhouette-best K = 2
+  K = 2: pooled persona sizes [680, 70]
+  K = 3: pooled persona sizes [430, 274, 46]
+  K = 4: pooled persona sizes [254, 360, 99, 37]
+  K = 5: pooled persona sizes [176, 329, 176, 53, 16]
+  K = 6: pooled persona sizes [159, 292, 191, 68, 26, 14]
+  K = 7: pooled persona sizes [131, 204, 230, 99, 47, 25, 14]
+  K = 8: pooled persona sizes [110, 178, 192, 146, 63, 38, 12, 11]
+FINAL K = 3
+
+Persona taxonomy:
+            rows  mean_stay  mean_pred  mean_res  median_res  mean_age  prior_stays     year  share_%       direction               persona
+Cluster_ID                                                                                                                                 
+0            430       7.06      26.07    -19.02      -17.54      3.17         0.29  2019.17    57.33   overpredicted      Quick-Exit Stays
+1            274      32.91      19.32     13.59        8.58      3.34         0.12  2018.32    36.53  underpredicted        On-Track Stays
+2             46     128.83      32.03     96.79       59.13      1.93         0.07  2019.91     6.13  underpredicted  Extended-Stay Review
+
+Species counts per persona:
+type        CAT  DOG  OTHER
+Cluster_ID                 
+0           132  286     12
+1            97  167     10
+2            32   13      1
+
+Intake type share per persona (%):
+intake_type  ADOPTION RETURN  BORN HERE  CONFISCATE  OWNER SURRENDER  QUARANTINE  STRAY  TRANSFER
+Cluster_ID                                                                                       
+0                        3.3        0.5         8.8             11.4         2.6   70.9       2.6
+1                        1.8        0.7         9.9             12.8         1.5   71.9       1.5
+2                        2.2        0.0         4.3              8.7         2.2   80.4       2.2
+
+Intake condition share per persona (%):
+intake_condition  HEALTHY  TREATABLE/MANAGEABLE  TREATABLE/REHAB  UNKNOWN  UNTREATABLE
+Cluster_ID                                                                            
+0                    46.0                   4.0              4.0     41.9          4.2
+1                    58.4                   7.7             11.7     18.2          4.0
+2                    50.0                  10.9             26.1     13.0          0.0
+
+Residual range per persona (days): Quick-Exit Stays -75.1 to -1.0; On-Track Stays -5.7 to 84.6; Extended-Stay Review 30.2 to 457.7
+  DOG silhouette at final K: 0.5290
+  CAT silhouette at final K: 0.5466
+  DOG bootstrap stability: mean ARI 0.766 (100 refits)
+  CAT bootstrap stability: mean ARI 0.819 (100 refits)
+
+Residual-vs-age slope by species (the omitted interaction shows up here):
+  DOG: -0.159 days per year
+  CAT: +0.333 days per year
+  OTHER: +2.689 days per year
+Share in Extended-Stay Review by age band and species (%):
+age_at_intake_years  (-0.001, 1.0]  (1.0, 3.0]  (3.0, 7.0]  (7.0, 40.0]
+type                                                                   
+CAT                           12.2        11.8        18.5          5.0
+DOG                            3.1         0.8         4.3          3.1
+OTHER                          8.3         0.0         0.0          NaN
+
+Recovery check: interaction model SSR reduction 0.088%; age x CAT +0.553, age x OTHER +3.009
+  ARI between personas with and without the interaction in the baseline: 0.8928; assignments changed: 22
+
+Sensitivity (pooled, one standardized species feature, weight 1, K = 3): sizes [np.int64(640), np.int64(87), np.int64(23)], silhouette 0.6315; OTHER z-score 5.26
+  Cluster x species:
+type   CAT  DOG  OTHER
+row_0                 
+0      225  415      0
+1       36   51      0
+2        0    0     23

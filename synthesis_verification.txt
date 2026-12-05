@@ -1,0 +1,34 @@
+SONOMA A5 v2 SYNTHESIS CHECK (750 rows, smoothed stratified bootstrap)
+Real = 24,339 cleaned age-known completed stays.
+Calibrated: released draw = seed 149 of 200 (score 2.141; median score 19.89). Match is by construction.
+
+Quantity                                      REAL   SYNTHETIC
+Mean stay (days)                           23.8086     23.9707
+SD stay (days)                             42.1428     40.6072
+Median stay (days)                         12.0000     13.0000
+Mean age (years)                            3.3256      3.1542
+SD age (years)                              3.9237      3.8329
+Corr(age, stay)                            -0.0833     -0.1185
+Corr(year, stay)                            0.0939      0.0950
+Corr(prior stays, stay)                    -0.0194     -0.0589
+Share of stays > 60 days                    0.0913      0.0933
+Share with prior stays                      0.1220      0.1387
+Age x CAT (full A3 spec, DOG ref.)          0.4396      0.5527
+Age x OTHER (A3 spec)                       3.3401      3.0093
+
+KS tests (real vs synthetic): stay p = 0.515; age p = 0.071
+Species: DOG 466, CAT 261, OTHER 23
+Intake type share real vs synthetic (%):
+  STRAY               71.6  71.9
+  OWNER SURRENDER     14.1  11.7
+  CONFISCATE           8.3   8.9
+  ADOPTION RETURN      2.1   2.7
+  QUARANTINE           1.8   2.1
+  TRANSFER             1.6   2.1
+  BORN HERE            0.5   0.5
+  OTHER_INTAKE         0.0   0.0
+Share of stays > 60 days by age band, real vs synthetic (nonlinear pattern check):
+  real: (-0.001, 0.5]=0.099  (0.5, 1.0]=0.093  (1.0, 3.0]=0.119  (3.0, 7.0]=0.083  (7.0, 40.0]=0.050
+  syn : (-0.001, 0.5]=0.114  (0.5, 1.0]=0.110  (1.0, 3.0]=0.077  (3.0, 7.0]=0.110  (7.0, 40.0]=0.043
+Extreme stays (>365 days) in synthetic: 1; max 534
+NOTE: OTHER has 23 rows, so its interaction estimate is very noisy in any 750-row sample.

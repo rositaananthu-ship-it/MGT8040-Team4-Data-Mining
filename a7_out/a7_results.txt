@@ -1,0 +1,25 @@
+A7 RESULTS (test set unless stated)
+Target: Extended-Stay Review = 46 of 750 (6.1%); train 37/600, test 9/150
+Predictors: age_at_intake_years, intake_year, sin_month, cos_month, prior_stays, intake_type
+
+Metric                               Logistic Reg.   Random Forest
+Confusion TP / FN / FP / TN        7 / 2 / 69 / 722 / 7 / 24 / 117
+Flagged at 0.5 cutoff                           76              26
+Precision                                    0.092           0.077
+Recall                                       0.778           0.222
+F1                                           0.165           0.114
+ROC-AUC (test)                               0.667           0.654
+Top decile: positives found                2 of 15         1 of 15
+Top-decile lift                              2.22x           1.11x
+5-fold CV AUC (all 750, mean +- sd)  0.558 +- 0.117  0.620 +- 0.050
+
+Across 100 split seeds (median and 90% range):
+  LR: AUC 0.563 [0.440, 0.708]; FN 4 [2, 6]; lift 1.11x [0.00, 3.33]
+  RF: AUC 0.677 [0.549, 0.772]; FN 6 [4, 8]; lift 2.22x [1.06, 4.44]
+  RF AUC above LR in 89% of splits
+
+Random Forest feature importance (training fit): age_at_intake_years 0.391, intake_year 0.233, cos_month 0.148, sin_month 0.110, prior_stays 0.040, intake_type_OWNER SURRENDER 0.033
+Extended-Stay share by age band (all 750): (-0.001, 0.5]: 9.2%, (0.5, 1.0]: 6.6%, (1.0, 3.0]: 3.0%, (3.0, 7.0]: 6.8%, (7.0, 40.0]: 3.4%
+Extended-Stay share by prior stays (all 750): 0: 6.7%, 1: 4.1%, 2: 0.0%
+Leakage contrast: + Baseline_Residual: LR AUC 0.987; RF AUC 0.988
+Sensitivity: + intake_condition (timing unverified): LR AUC 0.759; RF AUC 0.775

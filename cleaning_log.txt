@@ -1,0 +1,15 @@
+Raw rows (impounds): 34,875
+Days in Shelter values written with a comma: 2
+Days in Shelter matches Outcome - Intake for every closed stay: yes
+Distinct animals: 31,254
+Animals with more than one stay: 2,566
+Stays that start before the same animal's previous stay ended (flagged): 15
+Double-entered stays removed: 5
+Open stays (no outcome date) removed: 214
+Intakes after 2025-12-04 removed (less than 1 year of follow-up): 2,529
+DISPOSAL outcomes removed: 314
+Outcome type missing removed: 7
+Birth dates after intake set to missing: 53
+Clean stays: 31,806
+  of which have a valid age: 24,339
+  distinct animals in clean stays: 28,545
